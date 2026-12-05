@@ -1,0 +1,13 @@
+# sulaimanameer.com — conventions
+
+- Read PROJECT_PLAN.md before starting any task; work one phase at a time.
+- Identity data (name, handles, URLs, bios) lives ONLY in lib/site.ts. Never hard-code it elsewhere.
+- All pages must be statically generated. No client components unless interactive.
+- Every page exports metadata or generateMetadata with a unique title, description and canonical.
+- JSON-LD is built from components/seo/schemas.ts and references the Person @id.
+- Content lives in /content as MDX; validate frontmatter with the Velite schema.
+- Images: next/image, descriptive kebab-case filenames, meaningful alt text.
+- Before finishing a task run: pnpm lint && pnpm typecheck && pnpm build.
+- Conventional commits (feat:, fix:, content:, chore:).
+
+@AGENTS.md
