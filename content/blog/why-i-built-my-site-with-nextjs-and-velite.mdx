@@ -1,0 +1,36 @@
+---
+title: "Why I built my personal site with Next.js and Velite"
+description: "How this site is put together: Next.js static generation, Velite for typed MDX content, and an SEO layer built around one Person entity and its profiles."
+date: 2026-12-10
+tags: [nextjs, velite, seo]
+draft: true
+---
+
+{/* TODO: Draft outline from Phase 2. Finish in Phase 5 (post #1 in §7.4). */}
+
+Every page on this site is generated at build time from MDX files in the repo.
+
+## Content as typed data
+
+Each collection has a schema, so a typo in frontmatter fails the build instead of shipping:
+
+```ts title="velite.config.ts"
+const blog = defineCollection({
+  name: "Post",
+  pattern: "blog/**/*.mdx",
+  schema: s.object({
+    title: s.string().max(100),
+    date: s.isodate(),
+    draft: s.boolean().default(false),
+    body: s.mdx(),
+  }),
+});
+```
+
+<Callout type="note">
+  Drafts like this one only appear in `pnpm dev`. Production builds drop them.
+</Callout>
+
+## What's next
+
+TODO: the SEO layer, performance budget, and what I'd change.

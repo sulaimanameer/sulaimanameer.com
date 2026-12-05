@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 /* Dark mode follows the `dark` class on <html>, set before paint by the theme script. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -14,6 +15,7 @@
   --muted: #56636f;
   --accent: #1d6787;
   --border: #dcdfda;
+  --code-bg: #fcfcfa;
   color-scheme: light;
 }
 
@@ -24,6 +26,7 @@
   --muted: #9aa8b4;
   --accent: #86c3de;
   --border: #26323c;
+  --code-bg: #121a21;
   color-scheme: dark;
 }
 
@@ -77,4 +80,147 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* ---------- Long-form content (MDX) ---------- */
+
+.prose-site {
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--fg);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--fg);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+  max-width: 42rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.prose-site :where(h2, h3, h4):not(:where(.not-prose *)) {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.prose-site :where(h2):not(:where(.not-prose *)) {
+  font-size: 1.75em;
+  margin-top: 2em;
+}
+
+.prose-site :where(a):not(:where(.not-prose *, .heading-anchor)) {
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 0.2em;
+  font-weight: 500;
+  transition: text-decoration-color 150ms;
+}
+
+.prose-site :where(a):not(:where(.not-prose *, .heading-anchor)):hover {
+  text-decoration-color: var(--accent);
+}
+
+.prose-site .heading-anchor {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.prose-site .heading-anchor::after {
+  content: "#";
+  margin-left: 0.35em;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.prose-site .heading-anchor:hover::after,
+.prose-site .heading-anchor:focus-visible::after {
+  opacity: 1;
+}
+
+.prose-site :where(figure):not(:where(.not-prose *)) {
+  margin-block: 2.25em;
+}
+
+.prose-site :where(figcaption):not(:where(.not-prose *)) {
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Inline code */
+.prose-site :where(:not(pre) > code):not(:where(.not-prose *)) {
+  font-size: 0.875em;
+  font-weight: 450;
+  padding: 0.15em 0.4em;
+  border-radius: 0.35rem;
+  background-color: var(--surface);
+}
+
+.prose-site :where(:not(pre) > code):not(:where(.not-prose *))::before,
+.prose-site :where(:not(pre) > code):not(:where(.not-prose *))::after {
+  content: none;
+}
+
+/* Code blocks from rehype-pretty-code (Shiki with light + dark themes) */
+.prose-site [data-rehype-pretty-code-figure] {
+  margin-block: 1.75em;
+}
+
+.prose-site [data-rehype-pretty-code-figure] pre {
+  margin: 0;
+  padding-block: 1rem;
+  padding-inline: 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background-color: var(--code-bg);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.prose-site [data-rehype-pretty-code-title] + pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.prose-site [data-rehype-pretty-code-figure] code {
+  display: grid;
+  min-width: 100%;
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose-site [data-rehype-pretty-code-figure] [data-line] {
+  padding-inline: 1.25rem;
+}
+
+.prose-site [data-rehype-pretty-code-figure] [data-highlighted-line] {
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.prose-site [data-rehype-pretty-code-title] {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background-color: var(--surface);
+}
+
+code[data-theme] span {
+  color: var(--shiki-light);
+}
+
+.dark code[data-theme] span {
+  color: var(--shiki-dark);
 }
