@@ -1,11 +1,17 @@
 import { site } from "@/lib/site";
+import { Container } from "@/components/ui/Container";
 
 // Placeholder home page. The real home page is built in Phase 3.
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-6 py-24">
-      <h1 className="text-4xl font-semibold tracking-tight">{site.name}</h1>
-      <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">{site.tagline}</p>
-    </main>
+    <Container className="py-16 sm:py-28">
+      <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
+        {site.locations.map((l) => l.split(",")[0]).join(" · ")}
+      </p>
+      <h1 className="mt-4 font-serif text-5xl leading-[1.05] font-medium tracking-tight text-balance sm:text-7xl">
+        {site.name}
+      </h1>
+      <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{site.tagline}</p>
+    </Container>
   );
 }
