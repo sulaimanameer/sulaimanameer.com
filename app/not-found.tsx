@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { rssAlternate } from "@/lib/metadata";
 import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "Page not found",
   description: "This page does not exist. Head back home, or browse expeditions and writing.",
-  robots: { index: false },
+  robots: { index: false, follow: true },
+  alternates: { types: rssAlternate },
 };
 
 const links = [

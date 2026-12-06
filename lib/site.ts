@@ -6,6 +6,16 @@ export const site = {
   familyName: "Khan",
   jobTitle: "Software Engineer & Product Manager",
   tagline: "Software engineer & product manager · Mountaineer working toward 6,000 m",
+  /** Site-wide meta description (§5.1): 150–160 chars, contains the full name. */
+  description:
+    "Sulaiman Ameer Khan is a full stack developer and product manager based in Islamabad and Jeddah, and a mountaineer working toward his first 6,000 m peak.",
+  /** Short description used in the Person schema. */
+  personDescription:
+    "Full stack developer, product manager and mountaineer based in Islamabad and Jeddah.",
+  defaultTitle: "Sulaiman Ameer Khan — Software Engineer & Mountaineer",
+  twitterHandle: "@sulaimanameerk",
+  nationality: "Pakistan",
+  locale: "en_US",
   locations: ["Islamabad, Pakistan", "Jeddah, Saudi Arabia"],
   email: "hello@sulaimanameer.com", // TODO: confirm once the mailbox is set up
   image: "/images/sulaiman-ameer-khan.jpg",

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { themeScript } from "@/components/layout/theme-script";
@@ -23,14 +24,21 @@ const newsreader = Newsreader({
   axes: ["opsz"],
 });
 
+const base = pageMetadata({ description: site.description, path: "/" });
+
+/** Site-wide defaults (§5.1). Pages override via pageMetadata() in lib/metadata.ts. */
 export const metadata: Metadata = {
-  // Full SEO metadata (description, canonicals, OG, Twitter) is added in Phase 4.
+  ...base,
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Software Engineer & Mountaineer`,
+    default: site.defaultTitle,
     template: `%s · ${site.name}`,
   },
-  description: site.tagline,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

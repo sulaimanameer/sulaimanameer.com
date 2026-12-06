@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { expeditionTypes, isExpeditionType, usedExpeditionTypes } from "@/lib/content";
 import { ExpeditionsListing } from "@/components/expeditions/ExpeditionsListing";
@@ -21,11 +22,11 @@ export async function generateMetadata({
 }: PageProps<"/expeditions/type/[type]">): Promise<Metadata> {
   const { type } = await params;
   if (!isExpeditionType(type)) return {};
-  return {
+  return pageMetadata({
     title: `${expeditionTypes[type].plural} · Expeditions`,
     description: descriptions[type],
-    alternates: { canonical: `/expeditions/type/${type}` },
-  };
+    path: `/expeditions/type/${type}`,
+  });
 }
 
 export default async function ExpeditionTypePage({

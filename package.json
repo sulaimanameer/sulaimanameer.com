@@ -10,7 +10,9 @@
     "typecheck": "velite build --strict && next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "content": "velite build --strict"
+    "content": "velite build --strict",
+    "check:seo": "node scripts/check-seo.mjs",
+    "test": "next build && node scripts/check-seo.mjs"
   },
   "dependencies": {
     "image-size": "^2.3.0",
@@ -34,6 +36,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "eslint-config-prettier": "^10.1.9",
+    "node-html-parser": "^9.0.10",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",

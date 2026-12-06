@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { allWork } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { WorkCard } from "@/components/work/WorkCard";
 import { EmptyState } from "@/components/blog/PostList";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Work",
   description:
     "Ventures and projects by Sulaiman Ameer Khan: technical lead at EarnTask, delivery at InSpace Web, co-founder of QuickGem Solutions, and more.",
-  alternates: { canonical: "/work" },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (

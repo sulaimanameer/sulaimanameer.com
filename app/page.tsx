@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { allExpeditions, allWork, posts } from "@/lib/content";
+import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { personSchema, websiteSchema } from "@/components/seo/schemas";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/PageHeader";
 import { ArrowLink } from "@/components/ui/ArrowLink";
@@ -8,9 +12,7 @@ import { WorkCard } from "@/components/work/WorkCard";
 import { ExpeditionCard } from "@/components/expeditions/ExpeditionCard";
 import { PostList } from "@/components/blog/PostList";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata({ description: site.description, path: "/" });
 
 export default function Home() {
   const featuredWork = allWork.slice(0, 3);
@@ -19,6 +21,7 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd schemas={[websiteSchema(), personSchema()]} />
       <Hero />
 
       <Container className="flex flex-col gap-20 sm:gap-24">

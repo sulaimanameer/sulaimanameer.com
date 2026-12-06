@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allWork, getWork } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/components/seo/schemas";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Eyebrow } from "@/components/ui/PageHeader";
@@ -17,26 +20,27 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const work = getWork((await params).slug);
   if (!work) return {};
-  return {
+  return pageMetadata({
     title: `${work.title}: ${work.role}`,
     description: work.summary,
-    alternates: { canonical: work.url },
-  };
+    path: work.url,
+  });
 }
 
 export default async function WorkDetailPage({ params }: PageProps<"/work/[slug]">) {
   const work = getWork((await params).slug);
   if (!work) notFound();
 
+  const crumbs = [
+    { name: "Home", href: "/" },
+    { name: "Work", href: "/work" },
+    { name: work.title, href: work.url },
+  ];
+
   return (
     <Container className="py-12 sm:py-16">
-      <Breadcrumbs
-        items={[
-          { name: "Home", href: "/" },
-          { name: "Work", href: "/work" },
-          { name: work.title, href: work.url },
-        ]}
-      />
+      <JsonLd schemas={[breadcrumbSchema(crumbs)]} />
+      <Breadcrumbs items={crumbs} />
 
       <header className="mt-8 max-w-3xl">
         <Eyebrow>

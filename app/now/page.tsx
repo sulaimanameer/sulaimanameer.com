@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { nowPage } from "@/lib/content";
 import { formatDate } from "@/lib/utils";
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { MDXContent } from "@/components/mdx/MDXContent";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Now",
   description:
     "What Sulaiman Ameer Khan is focused on right now: training for Falak Sar in 2027, races on the calendar, and the products he is building.",
-  alternates: { canonical: "/now" },
-};
+  path: "/now",
+  modifiedTime: nowPage.updated,
+});
 
 export default function NowPage() {
   return (

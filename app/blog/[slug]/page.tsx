@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getPost, posts } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { blogPostingSchema, breadcrumbSchema } from "@/components/seo/schemas";
 import { formatDate, formatReadingTime } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -19,11 +22,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.description,
-    alternates: { canonical: post.url },
-  };
+    path: post.url,
+    type: "article",
+    publishedTime: post.date,
+    modifiedTime: post.updated,
+    tags: post.tags,
+    ownImage: true,
+  });
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
@@ -32,15 +40,16 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
   const { title, description, date, updated, tags, cover, coverAlt, metadata, body, url } = post;
 
+  const crumbs = [
+    { name: "Home", href: "/" },
+    { name: "Blog", href: "/blog" },
+    { name: title, href: url },
+  ];
+
   return (
     <Container className="py-12 sm:py-16">
-      <Breadcrumbs
-        items={[
-          { name: "Home", href: "/" },
-          { name: "Blog", href: "/blog" },
-          { name: title, href: url },
-        ]}
-      />
+      <JsonLd schemas={[blogPostingSchema(post), breadcrumbSchema(crumbs)]} />
+      <Breadcrumbs items={crumbs} />
 
       <article className="mt-8">
         <header className="max-w-3xl">

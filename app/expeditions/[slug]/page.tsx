@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { allExpeditions, expeditionTypes, getExpedition } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { blogPostingSchema, breadcrumbSchema } from "@/components/seo/schemas";
 import { formatMonthYear, keepUnits } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -22,11 +25,16 @@ export async function generateMetadata({
 }: PageProps<"/expeditions/[slug]">): Promise<Metadata> {
   const expedition = getExpedition((await params).slug);
   if (!expedition) return {};
-  return {
+  return pageMetadata({
     title: expedition.title,
     description: expedition.description,
-    alternates: { canonical: expedition.url },
-  };
+    path: expedition.url,
+    type: "article",
+    publishedTime: expedition.date,
+    modifiedTime: expedition.updated,
+    tags: [expeditionTypes[expedition.type].label, expedition.region],
+    ownImage: true,
+  });
 }
 
 export default async function ExpeditionPage({ params }: PageProps<"/expeditions/[slug]">) {
@@ -35,15 +43,16 @@ export default async function ExpeditionPage({ params }: PageProps<"/expeditions
 
   const { title, description, cover, coverAlt, type, date, body, url } = expedition;
 
+  const crumbs = [
+    { name: "Home", href: "/" },
+    { name: "Expeditions", href: "/expeditions" },
+    { name: expedition.peak ?? title, href: url },
+  ];
+
   return (
     <Container className="py-12 sm:py-16">
-      <Breadcrumbs
-        items={[
-          { name: "Home", href: "/" },
-          { name: "Expeditions", href: "/expeditions" },
-          { name: expedition.peak ?? title, href: url },
-        ]}
-      />
+      <JsonLd schemas={[blogPostingSchema(expedition), breadcrumbSchema(crumbs)]} />
+      <Breadcrumbs items={crumbs} />
 
       <article className="mt-8">
         <header className="max-w-3xl">

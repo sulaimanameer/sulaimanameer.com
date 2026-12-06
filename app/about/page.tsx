@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { profilePageSchema } from "@/components/seo/schemas";
 import { allWork, expeditionTimeline } from "@/lib/content";
 import { formatAltitude, formatMonthYear, keepUnits } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
@@ -10,16 +13,18 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 import { Chip } from "@/components/ui/Tag";
 import { ResultBadge } from "@/components/expeditions/ResultBadge";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
     "About Sulaiman Ameer Khan: full stack developer and product manager in Islamabad and Jeddah, tech lead at EarnTask, and a mountaineer working toward 6,000 m.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+  type: "profile",
+});
 
 export default function AboutPage() {
   return (
     <Container className="py-12 sm:py-20">
+      <JsonLd schemas={[profilePageSchema()]} />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
         <div>
           <Eyebrow>About</Eyebrow>
