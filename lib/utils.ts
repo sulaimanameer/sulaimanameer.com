@@ -44,9 +44,14 @@ export function readingTime(text: string, wordsPerMinute = 220): number {
   return Math.max(1, Math.ceil(words / wordsPerMinute));
 }
 
-/** 4690 → "4,690 m" */
+/** 4690 → "4,690 m" (with a non-breaking space, so the unit never wraps alone). */
 export function formatAltitude(metres: number): string {
-  return `${integer.format(metres)} m`;
+  return `${integer.format(metres)} m`;
+}
+
+/** Keeps numbers and their units together in display text: "4,690 m" → "4,690 m". */
+export function keepUnits(text: string): string {
+  return text.replace(/(\d) (m|km|kms|days?|hours?)\b/g, "$1 $2");
 }
 
 /** Newest first. */

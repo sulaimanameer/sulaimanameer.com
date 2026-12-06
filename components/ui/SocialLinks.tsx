@@ -29,7 +29,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
             <a
               href={site.social[key]}
               rel="me noopener"
-              className="inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-bg hover:text-accent"
+              className="inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-accent"
             >
               <svg
                 aria-hidden="true"

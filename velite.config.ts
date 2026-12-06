@@ -1,5 +1,6 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { imageSize } from "image-size";
 import { defineCollection, defineConfig, s } from "velite";
 import rehypePrettyCode, { type Options as PrettyCodeOptions } from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
@@ -11,7 +12,10 @@ const includeDrafts = process.env.NODE_ENV === "development";
 /** Slug = file name without extension, e.g. content/blog/hello-world.mdx → hello-world. */
 const slugFromPath = (path: string) => path.split("/").pop()!;
 
-/** A site-relative image path that must exist in /public. */
+/**
+ * A site-relative image path that must exist in /public.
+ * Output: { src, width, height } so pages can render it with next/image.
+ */
 const publicImage = () =>
   s
     .string()
@@ -21,6 +25,12 @@ const publicImage = () =>
     )
     .refine((p) => existsSync(join(process.cwd(), "public", p)), {
       message: "Image file not found in /public",
+    })
+    .transform((src) => {
+      const file = join(process.cwd(), "public", src);
+      if (!existsSync(file)) return { src, width: 0, height: 0 };
+      const { width, height } = imageSize(readFileSync(file));
+      return { src, width, height };
     });
 
 /**
@@ -57,6 +67,7 @@ const blog = defineCollection({
       updated: isoDate().optional(),
       tags: s.array(slugTag).default([]),
       cover: publicImage().optional(),
+      coverAlt: s.string().min(10).optional(),
       draft: s.boolean().default(false),
       metadata: s.metadata(),
       body: s.mdx(),
@@ -84,6 +95,7 @@ const expeditions = defineCollection({
       result: s.enum(["summit", "attempt", "completed", "planned"]),
       duration: s.string().optional(),
       cover: publicImage().optional(),
+      coverAlt: s.string().min(10).optional(),
       draft: s.boolean().default(false),
       metadata: s.metadata(),
       body: s.mdx(),
@@ -110,10 +122,23 @@ const work = defineCollection({
       draft: s.boolean().default(false),
       body: s.mdx(),
     })
-    .transform(({ path, ...data }) => {
+    // Frontmatter `url` is the project's external site; it is exposed as `website`
+    // so that `url` means the page on this site, as in the other collections.
+    .transform(({ path, url: website, ...data }) => {
       const slug = slugFromPath(path);
-      return { ...data, slug, url: `/work/${slug}` };
+      return { ...data, website, slug, url: `/work/${slug}` };
     }),
+});
+
+/** The /now page: a single MDX file, updated in place. */
+const now = defineCollection({
+  name: "Now",
+  pattern: "now.mdx",
+  single: true,
+  schema: s.object({
+    updated: isoDate(),
+    body: s.mdx(),
+  }),
 });
 
 const prettyCode: PrettyCodeOptions = {
@@ -133,7 +158,7 @@ export default defineConfig({
     name: "[name]-[hash:6].[ext]",
     clean: true,
   },
-  collections: { blog, expeditions, work },
+  collections: { blog, expeditions, work, now },
   mdx: {
     copyLinkedFiles: false,
     rehypePlugins: [rehypeSlug, rehypeImageSize, [rehypePrettyCode, prettyCode]],

@@ -30,6 +30,26 @@ export const site = {
     "Mountaineering",
     "Trail running",
   ],
+  /** Approved copy from PROJECT_PLAN §7.1. Use verbatim. */
+  bio: {
+    social: [
+      "Software engineer & product manager",
+      "Mountaineer working toward 6,000 m",
+      "Islamabad | Jeddah 🇵🇰🇸🇦",
+      "sulaimanameer.com",
+    ],
+    homeHeading: "Hi, I'm Sulaiman Ameer Khan.",
+    homeIntro:
+      "I build web and mobile products, and spend the rest of my time in the mountains of northern Pakistan.",
+    about: [
+      "Sulaiman Ameer Khan is a full stack developer and product manager based between Islamabad, Pakistan and Jeddah, Saudi Arabia. He is the technical lead at EarnTask, manages delivery at InSpace Web, a digital agency serving clients in Australia and the US, and is a co-founder of QuickGem Solutions. He builds products with Next.js, React, TypeScript, Convex and Flutter, and his background spans product management, full stack engineering and technical pre-sales.",
+      "Outside of work, Sulaiman is a mountaineer and runner. Since his first summit, Makra Peak, in July 2022, he has trekked to Nanga Parbat Base Camp and climbed peaks across northern Pakistan, including Musa ka Musalla, Churko Peak and Sukai Sar (~4,700 m). He ran the Madinah Half Marathon in 2025 and is now preparing for his biggest climb yet, Falak Sar (~5,950 m) in Swat, in 2027.",
+      "Here he writes about both: lessons from building software, and reports from the mountains.",
+    ],
+    /** §5.3: one natural sentence with both name forms. */
+    alsoKnownAs:
+      "Sulaiman Ameer Khan, known to many as Sulaiman Khan and online as Sulaiman Ameer, is the same person behind every profile linked on this site.",
+  },
   worksFor: [
     { name: "EarnTask", url: "https://earntask.io", role: "Technical Lead" },
     { name: "QuickGem Solutions", role: "Co-founder" },
