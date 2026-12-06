@@ -12,7 +12,9 @@
   - Read content through lib/content.ts (sorted, drafts handled), not `#site/content` directly.
   - Render MDX with components/mdx/MDXContent.tsx. MDX images use `/images/...` paths; their
     dimensions are added at build time and a missing file fails the build.
-  - Drafts (`draft: true`) appear only in `pnpm dev`.
+  - Drafts (`draft: true`) appear only in `pnpm dev`. `pnpm todos` lists open TODO markers
+    (`--strict` fails if a published file has one). If a new content file 404s in dev,
+    restart `pnpm dev`: it caches `generateStaticParams`.
 - Images: next/image, descriptive kebab-case filenames, meaningful alt text.
 - Before finishing a task run: pnpm lint && pnpm typecheck && pnpm build.
 - Conventional commits (feat:, fix:, content:, chore:).

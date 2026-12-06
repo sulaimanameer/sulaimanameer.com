@@ -1,36 +1,99 @@
 ---
 title: "Why I built my personal site with Next.js and Velite"
 description: "How this site is put together: Next.js static generation, Velite for typed MDX content, and an SEO layer built around one Person entity and its profiles."
-date: 2026-12-10
+date: 2026-12-10 # TODO: set to the publish date
 tags: [nextjs, velite, seo]
-draft: true
+draft: true # TODO: set to false when the post is written
 ---
 
-{/* TODO: Draft outline from Phase 2. Finish in Phase 5 (post #1 in §7.4). */}
+{/* Draft outline (post #1 in the project plan). Each section lists the points to cover: replace the TODO lines with prose. Target 1,500–2,000 words, keep code samples short, and link the source wherever a file is mentioned. */}
 
-Every page on this site is generated at build time from MDX files in the repo.
+TODO: intro (2–3 sentences). Searching my name turned up a scatter of profiles and nothing I controlled. I wanted one page that is clearly me, that every profile points to, and that I can write on about both software and mountains.
+
+The full source is on [GitHub](https://github.com/sulaimanameer/sulaimanameer.com).
+
+## What I wanted from it
+
+- One canonical home for my name, with every social profile linking back to it
+- Writing about two different things (engineering and climbing) without it feeling like two sites
+- Fast, static pages with no server to run and nothing to patch
+- Content in plain files in the repo, reviewed like code
+
+TODO: a short paragraph on why not a site builder or a hosted blog.
+
+## The stack
+
+- Next.js App Router, with every page generated at build time
+- Velite to turn MDX files into typed data
+- Tailwind CSS v4 for styling, next/font for Geist and Newsreader
+- Deployed as static output on Vercel
+
+TODO: one line on each choice and what you considered instead.
 
 ## Content as typed data
 
-Each collection has a schema, so a typo in frontmatter fails the build instead of shipping:
+Each collection (blog posts, expeditions, work) has a schema, so a typo in frontmatter fails the build instead of shipping:
 
 ```ts title="velite.config.ts"
-const blog = defineCollection({
-  name: "Post",
-  pattern: "blog/**/*.mdx",
+const expeditions = defineCollection({
+  name: "Expedition",
+  pattern: "expeditions/**/*.mdx",
   schema: s.object({
     title: s.string().max(100),
-    date: s.isodate(),
+    description, // 100–160 characters, enforced
+    date: isoDate(),
+    altitude: s.number().int().positive().max(8849).optional(),
+    type: s.enum(["climb", "trek", "race"]),
+    result: s.enum(["summit", "attempt", "completed", "planned"]),
+    cover: publicImage().optional(), // must exist in /public; width and height added
     draft: s.boolean().default(false),
     body: s.mdx(),
   }),
 });
 ```
 
+Points to cover:
+
+- Why the `altitude` maximum is 8,849
+- Images are checked at build time and their dimensions are added, so there is no layout shift and no broken image in production
+- Drafts show in `pnpm dev` only. Production builds drop them.
+- The custom `isoDate()`: Velite's built-in date type threw a bare "Invalid time value" on a bad date, with no file name
+
+TODO: write it up.
+
 <Callout type="note">
   Drafts like this one only appear in `pnpm dev`. Production builds drop them.
 </Callout>
 
-## What's next
+## Fully static, on purpose
 
-TODO: the SEO layer, performance budget, and what I'd change.
+- Every dynamic route lists its pages with `generateStaticParams` and sets `dynamicParams = false`, so an unknown URL is a static 404
+- Filters (expedition type, blog tag) are real pages such as `/expeditions/type/climb`, not query strings, so they can be indexed and linked
+- The sitemap, robots.txt, RSS feed and share images are all generated at build time too
+
+TODO: write it up, with the build output's route list as an illustration.
+
+## SEO built around one person
+
+- One `Person` entity with a stable `@id`, and every article's author and publisher points to it
+- `sameAs` lists every profile, and every profile links back here: that two-way link is what ties them together for search engines
+- `ProfilePage` on About, `BlogPosting` on posts and trip reports, `BreadcrumbList` on detail pages
+- All of it is generated from one file, `lib/site.ts`, so a new profile is a one-line change
+
+Gotchas worth a paragraph each:
+
+- **Metadata merges shallowly.** A page that sets `openGraph` replaces the layout's object entirely, and silently drops the inherited share image. Every page now goes through one `pageMetadata()` helper.
+- **Share images need WOFF fonts.** `next/og` cannot read WOFF2, which is what most font packages ship.
+
+TODO: write it up, with a short JSON-LD excerpt from the home page.
+
+## Testing SEO like code
+
+- `pnpm test` builds the site, then a script reads every generated page and checks for exactly one H1, a unique title and description, a canonical URL, Open Graph and Twitter tags, and valid JSON-LD
+- It caught seven pages with no share image (the shallow merge above) before anything shipped
+
+TODO: write it up.
+
+## What I would change
+
+TODO: what you would do differently, and what is next (comments? search? a photo gallery?).

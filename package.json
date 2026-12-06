@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "content": "velite build --strict",
     "check:seo": "node scripts/check-seo.mjs",
-    "test": "next build && node scripts/check-seo.mjs"
+    "test": "next build && node scripts/check-seo.mjs",
+    "todos": "node scripts/content-todos.mjs"
   },
   "dependencies": {
     "image-size": "^2.3.0",
