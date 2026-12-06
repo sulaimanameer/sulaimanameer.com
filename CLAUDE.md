@@ -16,7 +16,8 @@
     (`--strict` fails if a published file has one). If a new content file 404s in dev,
     restart `pnpm dev`: it caches `generateStaticParams`.
 - Images: next/image, descriptive kebab-case filenames, meaningful alt text.
-- Before finishing a task run: pnpm lint && pnpm typecheck && pnpm build.
+- Before finishing a task run: pnpm lint && pnpm typecheck && pnpm test (build, then the SEO,
+  link and accessibility checks in scripts/). Before deploying, `pnpm todos --strict` must pass.
 - Conventional commits (feat:, fix:, content:, chore:).
 
 @AGENTS.md

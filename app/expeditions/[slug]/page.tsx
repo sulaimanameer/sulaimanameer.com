@@ -77,7 +77,7 @@ export default async function ExpeditionPage({ params }: PageProps<"/expeditions
             width={cover.width}
             height={cover.height}
             priority
-            sizes="(min-width: 1024px) 48rem, 100vw"
+            sizes="(min-width: 1024px) 48rem, calc(100vw - 2rem)"
             className="mt-10 max-h-[80vh] w-full max-w-3xl rounded-2xl object-cover"
           />
         ) : null}

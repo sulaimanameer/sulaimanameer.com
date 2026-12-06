@@ -89,7 +89,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             width={cover.width}
             height={cover.height}
             priority
-            sizes="(min-width: 1024px) 48rem, 100vw"
+            sizes="(min-width: 1024px) 48rem, calc(100vw - 2rem)"
             className="mt-10 w-full max-w-3xl rounded-2xl"
           />
         ) : null}

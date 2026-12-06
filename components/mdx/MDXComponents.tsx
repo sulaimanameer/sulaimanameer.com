@@ -55,7 +55,7 @@ function MdxImage({ src, alt = "", title, width, height }: ComponentProps<"img">
         alt={alt}
         width={Number(width)}
         height={Number(height)}
-        sizes="(min-width: 768px) 42rem, 100vw"
+        sizes="(min-width: 768px) 42rem, calc(100vw - 2rem)"
         className="mx-auto h-auto max-h-[85vh] w-auto rounded-xl"
       />
       {title ? <figcaption>{title}</figcaption> : null}

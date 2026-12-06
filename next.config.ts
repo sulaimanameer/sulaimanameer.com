@@ -4,6 +4,10 @@ import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from "next/constants
 // Classic static generation (no cacheComponents): every route is prerendered at
 // build time and unknown slugs 404 via `dynamicParams = false`.
 const nextConfig: NextConfig = {
+  // AVIF first (about 20% smaller than WebP for photos), WebP as the fallback (§5.4).
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -17,11 +17,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Headings only use weight 500, upright. One static instance is ~25 KB, against
+// ~280 KB for the variable font with the opsz axis and italics, which all had to
+// download before the (serif) LCP heading could settle.
 const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+  weight: "500",
+  style: "normal",
 });
 
 const base = pageMetadata({ description: site.description, path: "/" });
